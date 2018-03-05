@@ -1,0 +1,56 @@
+The following set of commands are for the CC-IN2P3 environment but it should be easy to port them at NERSC. We suppose that the LSST software is available in `/sps/lsst/software/lsst_distrib` and we run under the `lsstprod` account.
+
+# Setup directory structure
+
+    cd /sps/lsst/data/desc/DC2
+    mkdir input output 
+    cd /sps/lsst/users/lsstprod/desc/DC2
+    ln -s /sps/lsst/data/desc/DC2/input
+    ln -s /sps/lsst/data/desc/DC2/output
+
+# Build extra packages
+
+    mkdir my_packages
+    cd my_packages
+    git clone https://github.com/LSSTDESC/obs_lsstSim
+    source /sps/lsst/software/lsst_distrib/w_2018_08/loadLSST.bash
+    setup pipe_tasks
+    cd obs_lsstSim
+    setup -k -r .
+    scons
+    eups declare -r . -t lsstprod
+
+# Create setup file
+
+   cd /sps/lsst/data/desc/DC2
+   cat > setup.sh 
+     source /sps/lsst/software/lsst_distrib/w_2018_08/loadLSST.bash
+     setup -k obs_lsstSim -t lsstprod
+     setup pipe_tasks
+     setup meas_extensions_psfex
+     setup meas_modelfit
+     setup meas_extensions_photometryKron
+     setup meas_extensions_shapeHSM
+   ^D
+
+# Create reference catalog
+We assume that we use the ref_cat_Run1.1p.txt reference catalog which needs the configuration file available at: `https://github.com/LSSTDESC/ImageProcessingPipelines/blob/u/jchiang/pegasus_daxgen_files/configs/DC1_IngestRefConfig.py`
+
+    ingestReferenceCatalog.py input ref_cat_Run1.1p.txt --configfile DC1_IngestRefConfig.py
+
+This creates the ref_cats tree in the input directory
+
+# Ingest a visit
+
+    ingestSimImages.py input /sps/lsst/datasets/desc/DC2/DC2-phoSim-3_WFD-r/000000/lsst_e*.gz 
+
+One can also use `ingestDriver.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`
+
+# Run `processCcd.py`:
+
+    processCcd.py input --output output --id visit=162700 raft='4,3' sensor='2,1' --configfile my_packages/obs_lsstSim/config/processEimage.py
+
+
+
+
+
