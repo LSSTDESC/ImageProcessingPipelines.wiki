@@ -46,9 +46,9 @@ This creates the ref_cats tree in the input directory
 
 One can also use `ingestDriver.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`
 
-# Run `processCcd.py`:
+# Run `processEimage.py`:
 
-    processCcd.py input --output output --id visit=162700 raft='4,3' sensor='2,1' --configfile my_packages/obs_lsstSim/config/processEimage.py
+    processEimage.py input --output output --id visit=162700 raft='4,3' sensor='2,1' --configfile my_packages/obs_lsstSim/config/processEimage.py
 
 
 
