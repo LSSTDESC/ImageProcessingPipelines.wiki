@@ -42,7 +42,7 @@ We assume that we use the ref_cat_Run1.1p.txt reference catalog which needs the 
 
 This creates the ref_cats tree in the input directory
 
-# Ingest a visit
+# Ingest the visit(s) with `ingestDriver.py`
 
 The `ingestDriver.py` script is now working well for simulated images, and should be used instead of `ingestSimImages.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`). It will create two separate folders in the `input` directory (`eimage` and `raw`).
 
