@@ -27,6 +27,7 @@ The following set of commands are for the CC-IN2P3 environment but it should be 
      source /sps/lsst/software/lsst_distrib/w_2018_08/loadLSST.bash
      setup -k obs_lsstSim -t lsstprod
      setup pipe_tasks
+     setup pipe_drivers
      setup meas_extensions_psfex
      setup meas_modelfit
      setup meas_extensions_photometryKron
@@ -34,6 +35,7 @@ The following set of commands are for the CC-IN2P3 environment but it should be 
    ^D
 
 # Create reference catalog
+
 We assume that we use the ref_cat_Run1.1p.txt reference catalog which needs the configuration file available at: `https://github.com/LSSTDESC/ImageProcessingPipelines/blob/u/jchiang/pegasus_daxgen_files/configs/DC1_IngestRefConfig.py`
 
     ingestReferenceCatalog.py input ref_cat_Run1.1p.txt --configfile DC1_IngestRefConfig.py
@@ -42,9 +44,18 @@ This creates the ref_cats tree in the input directory
 
 # Ingest a visit
 
-    ingestSimImages.py input /sps/lsst/datasets/desc/DC2/DC2-phoSim-3_WFD-r/000000/lsst_e*.gz 
+The `ingestDriver.py` script is now working well for simulated images, and should be used instead of `ingestSimImages.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`). It will create two separate folders in the `input` directory (`eimage` and `raw`).
 
-One can also use `ingestDriver.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`
+    export OMP_NUM_THREADS=1
+    ingestDriver.py input @visits.txt --cores 16 --mode link --output input
+
+The `visits.txt` file contains the list of files to ingest (their absolute path). Using such a file allows to ingest a large amount of data with a single `ingestDriver.py` command line (several hundred of thousand in a few hours).
+
+Using `ingestDriver.py` in a batch job (at CC-IN2P3) must be done in the `mc_long` or `mc_huge` queues, with the following set of options `-q mc_huge -pe multicores 8` added to the `qsub` command.  
+
+The previous way of ingesting the simulated images is to use
+ 
+   ingestSimImages.py input /sps/lsst/datasets/desc/DC2/DC2-phoSim-3_WFD-r/000000/lsst_e*.gz
 
 # Run `processEimage.py`:
 
