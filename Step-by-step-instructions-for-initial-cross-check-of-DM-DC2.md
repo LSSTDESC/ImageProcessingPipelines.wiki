@@ -22,17 +22,17 @@ The following set of commands are for the CC-IN2P3 environment but it should be 
 
 # Create setup file
 
-   cd /sps/lsst/data/desc/DC2
-   cat > setup.sh 
-     source /sps/lsst/software/lsst_distrib/w_2018_08/loadLSST.bash
-     setup -k obs_lsstSim -t lsstprod
-     setup pipe_tasks
-     setup pipe_drivers
-     setup meas_extensions_psfex
-     setup meas_modelfit
-     setup meas_extensions_photometryKron
-     setup meas_extensions_shapeHSM
-   ^D
+    cd /sps/lsst/data/desc/DC2
+    cat > setup.sh 
+      source /sps/lsst/software/lsst_distrib/w_2018_08/loadLSST.bash
+      setup -k obs_lsstSim -t lsstprod
+      setup pipe_tasks
+      setup pipe_drivers
+      setup meas_extensions_psfex
+      setup meas_modelfit
+      setup meas_extensions_photometryKron
+      setup meas_extensions_shapeHSM
+    ^D
 
 # Create reference catalog
 
@@ -44,6 +44,17 @@ This creates the ref_cats tree in the input directory
 
 # Ingest the visit(s) with `ingestDriver.py`
 
+## Create a list of files to ingest
+
+For now, this step is done manually. Given a directory containing the input files, a fast way to create this list is through a python script using `glob` and `numpy`.
+
+    from glob import glob
+    import numpy
+    files = glob("/the/dir/*.fits.gz")
+    numpy.savetxt("visits.txt", files, fmt="%s")
+
+## Ingest the data
+
 The `ingestDriver.py` script is now working well for simulated images, and should be used instead of `ingestSimImages.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`). It will create two separate folders in the `input` directory (`eimage` and `raw`).
 
     export OMP_NUM_THREADS=1
@@ -51,8 +62,11 @@ The `ingestDriver.py` script is now working well for simulated images, and shoul
 
 The `visits.txt` file contains the list of files to ingest (their absolute path). Using such a file allows to ingest a large amount of data with a single `ingestDriver.py` command line (several hundred of thousand in a few hours).
 
+## Batch job
+
 Using `ingestDriver.py` in a batch job (at CC-IN2P3) must be done in the `mc_long` or `mc_huge` queues, with the following set of options `-q mc_huge -pe multicores 8` added to the `qsub` command.  
 
+## `ingestSimImages`
 The previous way of ingesting the simulated images is to use
  
    ingestSimImages.py input /sps/lsst/datasets/desc/DC2/DC2-phoSim-3_WFD-r/000000/lsst_e*.gz
