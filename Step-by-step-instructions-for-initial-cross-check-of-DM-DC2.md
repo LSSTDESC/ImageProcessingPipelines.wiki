@@ -58,7 +58,7 @@ For now, this step is done manually. Given a directory containing the input file
 The `ingestDriver.py` script is now working well for simulated images, and should be used instead of `ingestSimImages.py` for a more efficient ingest with a large number of files to ingest (requires a `setup pipe_drivers`). It will create two separate folders in the `input` directory (`eimage` and `raw`).
 
     export OMP_NUM_THREADS=1
-    ingestDriver.py input @visits.txt --cores 16 --mode link --output input
+    ingestDriver.py input @visits.txt --cores 16
 
 The `visits.txt` file contains the list of files to ingest (their absolute path). Using such a file allows to ingest a large amount of data with a single `ingestDriver.py` command line (several hundred of thousand in a few hours).
 
