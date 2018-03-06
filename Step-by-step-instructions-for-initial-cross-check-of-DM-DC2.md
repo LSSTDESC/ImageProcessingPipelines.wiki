@@ -57,7 +57,7 @@ The previous way of ingesting the simulated images is to use
  
    ingestSimImages.py input /sps/lsst/datasets/desc/DC2/DC2-phoSim-3_WFD-r/000000/lsst_e*.gz
 
-# Run `processEimage.py`:
+# Run `processEimage.py`
 
     processEimage.py input --output output --id visit=162700 raft='4,3' sensor='2,1' --configfile my_packages/obs_lsstSim/config/processEimage.py
 
