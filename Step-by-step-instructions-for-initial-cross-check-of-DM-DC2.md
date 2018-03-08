@@ -72,7 +72,9 @@ The previous way of ingesting the simulated images is to use
 
     processEimage.py input --output output --id visit=162700 raft='4,3' sensor='2,1' --configfile my_packages/obs_lsstSim/config/processEimage.py
 
-
+# Run `makeFpSummary.py`
+    makeFpSummary.py input --id visit=<visit_id> --output output
+At the present this code lives in the branch obs_lsstSim:u/krughoff/fp_overview
 
 
 
