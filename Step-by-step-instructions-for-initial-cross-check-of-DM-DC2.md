@@ -46,12 +46,9 @@ This creates the ref_cats tree in the input directory
 
 ## Create a list of files to ingest
 
-For now, this step is done manually. Given a directory containing the input files, a fast way to create this list is through a python script using `glob` and `numpy`.
+You can use the following script to create the list of files to ingest
 
-    from glob import glob
-    import numpy
-    files = glob("/the/dir/*.fits.gz")
-    numpy.savetxt("visits.txt", files, fmt="%s")
+    https://github.com/LSSTDESC/ImageProcessingPipelines/blob/master/python/desc/scripts/createIngestFileList.py
 
 ## Ingest the data
 
