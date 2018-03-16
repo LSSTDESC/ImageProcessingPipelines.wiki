@@ -1,0 +1,68 @@
+===
+DC2
+===
+The SLAC SRS Workflow is being used to run at NERSC.  This requires the use of `pilot jobs <https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=218372789>`_.  
+Jobs are submitted using the "descdm" collaboration account.
+
+Installation and Setup
+======================
+
+Output Directories
+------------------
+See /global/cscratch1/sd/descdm/DC2
+
+DMStack
+-------
+Software installations are maintained on `/global/common/software/lsst/cori-haswell-gcc/stack` and `/global/common/software/lsst/cori-knl-gcc/stack`  Current weekly installations of lsst_distrib are installed from source.  The `/global/common/software area` is utilized to improve performance.
+
+.. code-block:: bash
+   :name: dm-source-install
+
+    unset LSST_HOME EUPS_PATH LSST_DEVEL EUPS_PKGROOT REPOSITORY_PATH
+    curl -OL https://raw.githubusercontent.com/lsst/lsst/master/scripts/newinstall.sh
+    bash newinstall.sh
+    source loadLSST.bash
+    eups distrib install -t <tag> lsst_distrib --nolocks
+    echo 'hooks.config.site.lockDirectoryBase = None' >> site/startup.py
+
+obs_lsstSim
+-----------
+We use the `LSSTDESC fork of obs_lsstSim <https://github.com/LSSTDESC/obs_lsstSim.git>`_
+
+.. code-block:: bash
+  :name: obs_lsstSim-install
+
+    git clone https://github.com/LSSTDESC/obs_lsstSim
+    cd obs_lsstSim
+    setup -r . -t <original DM tag> # original tag i.e. w_2018_09
+    scons
+    scons install
+    scons declare  # Note the tag associated with this branch and use it below in the following command 
+    setup obs_lsstSim 2017.02.08.twinkles-1-g480d760 -t <original DM tag>
+
+Now whenever we setup the stack, we must `setup lsst_distrib` AND `setup obs_lsstSim 2017.02.08.twinkles-1-g480d760 -t <original DM tag>`
+
+SRS Workflow
+------------
+The workflow files are stored in this repo under `workflows/srs`, see the READMEs in those directories for a general explanation of their organization. Since we are running the jobs at NERSC and using the SRS Workflow, we set up the tasks at SLAC and install the scripts at NERSC.
+
+**SLAC**
+
+Workflow files are stored in `/nfs/farm/g/lsst/u1/users/heather`
+
+.. code-block:: bash
+   :name: slac-workflow
+
+   pipeline load <xmlfile> 
+   pipeline createStream --define "LOCAL_CONFIG=<pathtoscript>" <taskName>
+
+**NERSC**
+
+Workflow files are stored in `/global/homes/d/descdm`
+
+Running
+=======
+
+Monitoring
+==========
+The current SRS Workflow tasks can be viewed here: http://srs.slac.stanford.edu/Pipeline-II/exp/LSST-DESC/index.jsp
