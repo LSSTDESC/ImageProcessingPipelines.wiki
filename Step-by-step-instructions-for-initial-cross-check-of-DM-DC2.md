@@ -76,5 +76,10 @@ The previous way of ingesting the simulated images is to use
     makeFpSummary.py input --id visit=<visit_id> --output output
 At the present this code lives in the branch obs_lsstSim:u/krughoff/fp_overview
 
+# Run `validateDrp.py`
+[@wmwv says : The simplest command you can run is just:]
 
+    validateDrp.py input
+
+This will dump the files in the current working directory.  The output files will be a JSON file with the metrics and intermediate products, plots for each of the metrics, and the STDOUT will have details on the performance versus the standard KPMs.
 
