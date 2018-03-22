@@ -1,0 +1,9 @@
+# Infrastructure
+The access of SRS-P2 to the CC-IN2P3 proceeds through a VM named ccosvms0136, where the SRS-P2 runs. It listens on ports 1096 1097 1099 coming from 134.79.129.63, aka scalnx-v01.slac.stanford.edu.
+
+The submitting login is named descprod, which only exists in the VM (not a global CC unix account). To switch to descprod, you need to `sudo -u descprod -i` assuming that you are in the list of authorized sudoers for descprod (as of this writeup users tanugi, fouchez, nchotard, gris, jreyes, vulpescu, fabio).
+
+It may be needed to restart the SRS services on the VM, in which case as `descprod` go to `/home/descprod/Pipeline2/bsub` and launch `./srs-sub-dev`.
+
+# Compute power
+For 2018, we asked 50M CPU hours, which is not far off from our allocated 400 CPU cores (split in quarters is Q1: 10M, Q2: 10M, Q3: 10M, Q4: 20M)
