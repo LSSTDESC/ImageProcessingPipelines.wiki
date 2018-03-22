@@ -1,5 +1,5 @@
 # Infrastructure
-The access of SRS-P2 to the CC-IN2P3 proceeds through a VM named ccosvms0136, where the SRS-P2 runs. It listens on ports 1096 1097 1099 coming from 134.79.129.63, aka scalnx-v01.slac.stanford.edu.
+The access of SRS-P2 to the CC-IN2P3 proceeds through a VM named ccosvms0136, where the SRS-P2 runs. It listens on ports 1096 (perhaps not needed anymore) 1097 1099 coming from 134.79.129.63, aka scalnx-v01.slac.stanford.edu.
 
 The submitting login is named descprod, which only exists in the VM (not a global CC unix account). To switch to descprod, you need to `sudo -u descprod -i` assuming that you are in the list of authorized sudoers for descprod (as of this writeup users tanugi, fouchez, nchotard, gris, jreyes, vulpescu, fabio).
 
