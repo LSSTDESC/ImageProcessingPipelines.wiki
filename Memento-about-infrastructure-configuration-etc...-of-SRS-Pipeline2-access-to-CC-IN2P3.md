@@ -5,5 +5,11 @@ The submitting login is named descprod, which only exists in the VM (not a globa
 
 It may be needed to restart the SRS services on the VM, in which case as `descprod` go to `/home/descprod/Pipeline2/bsub` and launch `./srs-sub-dev`.
 
+## Execution
+The user who launches the daemon is the owner of the submitted jobs. In that respect, `descprod` or `lsstprod` can both end up sending jobs. The added subtlety is that each do so with its own policy flag, either `P_lsst_desc` or `P_lsst_prod`. This is added to the batch command builder in `./srs-sub-dev`:
+`/usr/bin/java -verbose -Djava.util.logging.config.file=/home/descprod/Pipeline2/bsub/logging.grid.properties \
+     -Dorg.srs.jobcontrol.ge.group="P_lsst_desc" \
+     org.srs.jobcontrol.gridEngine.gridEngineJobControlService &`
+
 # Compute power
 For 2018, we asked 50M CPU hours, which is not far off from our allocated 400 CPU cores (split in quarters is Q1: 10M, Q2: 10M, Q3: 10M, Q4: 20M)
