@@ -7,6 +7,7 @@ It may be needed to restart the SRS services on the VM, in which case as `descpr
 
 ## Execution
 The user who launches the daemon is the owner of the submitted jobs. In that respect, `descprod` or `lsstprod` can both end up sending jobs. The added subtlety is that each do so with its own policy flag, either `P_lsst_desc` or `P_lsst_prod`. This is added to the batch command builder in `./srs-sub-dev`:
+
 `/usr/bin/java -verbose -Djava.util.logging.config.file=/home/descprod/Pipeline2/bsub/logging.grid.properties \
      -Dorg.srs.jobcontrol.ge.group="P_lsst_desc" \
      org.srs.jobcontrol.gridEngine.gridEngineJobControlService &`
