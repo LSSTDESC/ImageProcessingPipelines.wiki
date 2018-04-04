@@ -14,7 +14,7 @@ The user who launches the daemon is the owner of the submitted jobs. In that res
 
 ## Compilation
 One needs a recent version of JDK and Maven. They can be set up from `/pbs/throng/lsst/users/tanugi/software`:
-`export PATH=/pbs/throng/lsst/users/tanugi/software/apache-maven-3.5.3/bin:/pbs/throng/lsst/users/tanugi/software/jdk1.8.0_161/jre/bin:`
+`export PATH=/pbs/throng/lsst/users/tanugi/software/apache-maven-3.5.3/bin:/pbs/throng/lsst/users/tanugi/software/jdk1.8.0_161/jre/bin:$PATH`
 Then it is just a matter of executing :
 ```
 svn co svn+ssh://svn.slac.stanford.edu/nfs/slac/g/srs/subversion/org-srs-jobcontrol/trunk org-srs-jobcontrol
