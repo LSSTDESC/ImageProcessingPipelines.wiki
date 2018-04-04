@@ -12,5 +12,16 @@ The user who launches the daemon is the owner of the submitted jobs. In that res
      -Dorg.srs.jobcontrol.ge.group="P_lsst_desc" \
      org.srs.jobcontrol.gridEngine.gridEngineJobControlService &`
 
+## Compilation
+One needs a recent version of JDK and Maven. They can be set up from `/pbs/throng/lsst/users/tanugi/software`:
+`export PATH=/pbs/throng/lsst/users/tanugi/software/apache-maven-3.5.3/bin:/pbs/throng/lsst/users/tanugi/software/jdk1.8.0_161/jre/bin:`
+Then it is just a matter of executing :
+```
+svn co svn+ssh://svn.slac.stanford.edu/nfs/slac/g/srs/subversion/org-srs-jobcontrol/trunk org-srs-jobcontrol
+cd org-srs-jobcontrol/
+mvn install
+```
+Issue tracker for the pipeline is [https://jira.slac.stanford.edu/projects/SRS/summary](https://jira.slac.stanford.edu/projects/SRS/summary).
+This will create the jar file in the target folder.
 # Compute power
 For 2018, we asked 50M CPU hours, which is not far off from our allocated 400 CPU cores (split in quarters is Q1: 10M, Q2: 10M, Q3: 10M, Q4: 20M)
