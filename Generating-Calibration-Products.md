@@ -1,5 +1,5 @@
 
-## phoSim
+## Using phoSim
 
 ### Biases
 
@@ -20,4 +20,4 @@ Reference: [phosim Walkthrough](https://bitbucket.org/phosim/phosim_release/wiki
 
 ## Flats
 
-constructFlats
+## constructFlats
