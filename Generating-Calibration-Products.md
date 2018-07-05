@@ -1,7 +1,7 @@
 
 ## Using phoSim to generate biases and darks
 
-Since these files need to be ingested into a data repo using the standard scripts, e.g., `ingestImages.py`, the `obshistid` for these runs should be distinct from any possible visit number.  The `minion_1016` cadence has about ~2.4M visits, so `obshistid` values of `3000000` or greater should be ok.  Also, the validity time range for the ingested calibration products is centered on the observation time, so these runs should pick an MJD around the same time as the data we want to analyze.  Below we set `mjd = 59580` which corresponds to `2022-01-01 00:00:00`, the start date of `minion_1016`.
+Since these files need to be ingested into a data repo using the standard LSST Stack scripts, e.g., `ingestImages.py`, the `obshistid` for these runs should be distinct from any possible visit number.  The `minion_1016` cadence has about ~2.4M visits, so `obshistid` values of `3000000` or greater should be ok.  Also, the validity time range for the ingested calibration products is centered on the observation time, so these runs should pick an MJD around the same time as the data we want to analyze.  Below we set `mjd = 59580` which corresponds to `2022-01-01 00:00:00`, the start date of `minion_1016`.
 
 ### Biases
 
@@ -47,7 +47,7 @@ Reference: [phosim Walkthrough](https://bitbucket.org/phosim/phosim_release/wiki
 ## Creating calibration data products
 
 ### Repackage the phosim amplifier data
-The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsstCam` package.  For this purpose, we use the `phosim_repackager.py` script in the `imSim` repo:
+The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsstCam` package.  For this purpose, we use the [`phosim_repackager.py`](https://github.com/LSSTDESC/imSim/blob/u/jchiang/phosim_repackager/bin.src/phosim_repackager.py) script in the `imSim` repo:
 ```
 $ phosim_repackager.py bias-output
 ```
@@ -64,16 +64,19 @@ $ echo "lsst.obs.lsstCam.LsstCamMapper" > output/_mapper
 Ingest the `raw` data, run `construct[Bias,Dark].py` and then ingest the data products into a calibration repository:
 ```
 $ ingestImages.py output/ 3000000-r/*.fits --mode link
-$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000 --batch-type none --cores 4
+$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000
 $ ingestCalibs.py output/ --output CALIB --validity 4000 output/rerun/jchiang/calib/bias/2022-01-01/*.fits --mode copy
 ```
-We've used the `--mode copy` option so that the `CALIB` folder can be moved or copied to other, possibly remote, locations.  The commands for processing and ingesting the dark frames are exactly the same except replacing `bias` by `dark` and setting the visit number appropriately.
+For the `construct*.py` scripts, the `--batch-type` and `--cores` options may also be set.
+Note that we've used the `--mode copy` option for `ingestCalibs.py` so that the `CALIB` folder can be moved or copied to other, possibly remote, locations.  The commands for processing and ingesting the dark frames are exactly the same except replacing `bias` by `dark` and setting the visit number appropriately.
 
-Note that biases, darks, and flats have to be processed and ingested fully in that order, since the subsequent data products use the prior ones in the `construct[Dark,Flat].py` execution.
+The biases, darks, and flats have to be processed and ingested fully in that order, since the subsequent data products use the prior ones in the `construct[Dark,Flat].py` execution.   For darks and flats, the `--calib` option should be added:
+```
+$ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000 --calib CALIB
 
 ## Sky Flats
 
-To produce flats from sky data, one needs a large number of on-sky visits for each band to have been repackaged and ingested as `raw` data.  Flat calibration products are produced for each band, and can optionally be produced at the raft or ccd level by giving more complete `dataId`:
+To produce flats from sky data, one needs a large number of on-sky visits for each band to have been repackaged and ingested as `raw` data.  Flat calibration products are produced for each band, and can optionally be produced at the raft or ccd level by giving a more complete `dataId`:
 ```
-$ constructFlat.py output/ --rerun jchiang/calib --longlog --id filter=u [raft=Rxx [ccd=Sxx]] --batch-type none --cores 4
+$ constructFlat.py output/ --rerun jchiang/calib --longlog --id filter=u [raft=Rxx [ccd=Sxx]] --calib CALIB
 ```
