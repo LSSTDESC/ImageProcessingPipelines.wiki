@@ -73,6 +73,7 @@ Note that we've used the `--mode copy` option for `ingestCalibs.py` so that the 
 The biases, darks, and flats have to be processed and ingested fully in that order, since the subsequent data products use the prior ones in the `construct[Dark,Flat].py` execution.   For darks and flats, the `--calib` option should be added:
 ```
 $ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000 --calib CALIB
+```
 
 ## Sky Flats
 
