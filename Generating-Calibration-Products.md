@@ -5,7 +5,7 @@ Since these files need to be ingested into a data repo using the standard LSST S
 
 ### Biases
 
-`phosim.py bias.txt -o $PWD/output -w $PWD -t 4`
+`phosim.py bias.txt -o $PWD/bias-output -w $PWD -t 4`
 where bias.txt contains:
 ```
 nsnap 1
@@ -64,20 +64,26 @@ $ echo "lsst.obs.lsstCam.LsstCamMapper" > output/_mapper
 Ingest the `raw` data, run `construct[Bias,Dark].py` and then ingest the data products into a calibration repository:
 ```
 $ ingestImages.py output/ 3000000-r/*.fits --mode link
-$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000
-$ ingestCalibs.py output/ --output CALIB --validity 4000 output/rerun/jchiang/calib/bias/2022-01-01/*.fits --mode copy
+$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000 --batch-type none
+$ ingestCalibs.py output/ --output CALIB --validity 4000 output/rerun/jchiang/calib/bias/2022-01-01/*.fits \
+    --mode copy
 ```
-For the `construct*.py` scripts, the `--batch-type` and `--cores` options may also be set.
+For the `construct*.py` scripts, the `--batch-type none` option may be replaced by `--cores <#cores>`.
 Note that we've used the `--mode copy` option for `ingestCalibs.py` so that the `CALIB` folder can be moved or copied to other, possibly remote, locations.  The commands for processing and ingesting the dark frames are exactly the same except replacing `bias` by `dark` and setting the visit number appropriately.
 
 The biases, darks, and flats have to be processed and ingested fully in that order, since the subsequent data products use the prior ones in the `construct[Dark,Flat].py` execution.   For darks and flats, the `--calib` option should be added:
 ```
-$ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000 --calib CALIB
+$ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000 \
+    --batch-type none --calib CALIB
 ```
 
-## Sky Flats
+## Sky and Dome Flats
 
-To produce flats from sky data, one needs a large number of on-sky visits for each band to have been repackaged and ingested as `raw` data.  Flat calibration products are produced for each band, and can optionally be produced at the raft or ccd level by giving a more complete `dataId`:
+To produce flats from sky data, one needs a large number of visits for each band to have been repackaged and ingested as `raw` data.  Flat calibration products are produced for each band, and can optionally be produced at the raft or ccd level by giving a more complete `dataId`:
 ```
-$ constructFlat.py output/ --rerun jchiang/calib --longlog --id filter=u [raft=Rxx [ccd=Sxx]] --calib CALIB
+$ constructFlat.py output/ --rerun jchiang/calib --longlog --id filter=u [raft=Rxx [ccd=Sxx]] \
+    --batch-type none --calib CALIB
 ```
+For flats built at scales larger than a single CCD, because of the need to have consistent scaling across the focal plane, only complete visits (i.e., all 189 sensors) can be used.
+
+For dome flats, a stack of relatively low intensity (~10k e-/pixel) "dome exposures" are made for each band. These flats would be repackaged, ingested, and processed exactly the same way as for sky data.
