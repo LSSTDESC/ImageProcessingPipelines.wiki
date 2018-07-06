@@ -47,7 +47,7 @@ Reference: [phosim Walkthrough](https://bitbucket.org/phosim/phosim_release/wiki
 ## Creating calibration data products
 
 ### Repackage the phosim amplifier data
-The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsstCam` package.  For this purpose, we use the [`phosim_repackager.py`](https://github.com/LSSTDESC/imSim/blob/u/jchiang/phosim_repackager/bin.src/phosim_repackager.py) script in the `imSim` repo:
+The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsstCam` package.  For this purpose, we use the [`phosim_repackager.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/phosim_repackager.py) script in the [`desc_sim_utils`](https://github.com/LSSTDESC/desc_sim_utils) repo:
 ```
 $ phosim_repackager.py bias-output
 ```
