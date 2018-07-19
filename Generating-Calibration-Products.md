@@ -148,4 +148,4 @@ for table in 'flat'.split():
 cursor.close()
 conn.commit()
 ```
-Once the `calibRegistry.sqlite3` is fixed we can run `processCcd.py / singleFrameDriver.py` on all the visits used to generate the flats in order to get compute the median vulue of the CCD's `mag0Flux`. This quantity will then be used to reweight each flat taking the central CCD `R22` - `S11` as an arbitrary reference. This is done using the [https://github.com/LSSTDESC/ImageProcessingPipelines/blob/u/boutigny/dev/python/util/weightFlats.py](`weightFlats.py`) script.
+Once the `calibRegistry.sqlite3` is fixed we can run `processCcd.py / singleFrameDriver.py` on all the visits used to generate the flats in order to get compute the median vulue of the CCD's `mag0Flux`. This quantity will then be used to reweight each flat taking the central CCD `R22` - `S11` as an arbitrary reference. This is done using the [`weightFlats.py`](https://github.com/LSSTDESC/ImageProcessingPipelines/blob/u/boutigny/dev/python/util/weightFlats.py) script.
