@@ -44,6 +44,34 @@ Example:
 
 Reference: [phosim Walkthrough](https://bitbucket.org/phosim/phosim_release/wiki/Walkthrough)
 
+## Using imSim to generate biases, darks, and flats
+### Biases and Darks
+For making bias and dark frames, use the [`make_dark_frames.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_dark_frames.py) script in the [desc_sims_utils repository](https://github.com/LSSTDESC/desc_sim_utils).  To generate `nvisits` of bias frames, use an `exptime` of zero seconds:
+```
+$ make_dark_frames.py <visit0> --nvisits <nvisits> --exptime 0 --processes <num_processes>
+```
+By convention, as with phosim, one should set the initial visit number `visit0` such that all of the visits are in the range `3000000`-`3999999`.  If multiple cores are available, one can set `num_processes` to the number of visits to run concurrently.
+
+To make dark frames, set `exptime` to some reasonably long exposure time, e.g., 500 seconds:
+```
+$ make_dark_frames.py <visit0> --nvisits <nvisits> --exptime 500 --processes <num_processes>
+```
+The visit numbers for dark frames should chosen to be in the range `4000000`-`4999999`.
+`make_dark_frames.py` generates `raw` files directly, i.e., there will be no eimages.
+
+### Flats
+There is a `make_flats.py` executable in the imSim package, but [`make_flats_multi.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_flats_multi.py) in [desc_sim_utils](https://github.com/LSSTDESC/desc_sim_utils) has been written to generate the data for the sensors in parallel in a manner suitable for running in batch on multicore nodes such as Cori-KNL:
+```
+$ make_flats_multi.py <visit> --processes <num_processes> --counts_per_iter 4000 --niter=20
+```
+Using the default settings as shown above will create flats by adding 4000e-/pixel over 20 iterations, thereby allowing the sensor model in galsim to recompute the pixel boundary shifts from the brighter-fatter effect at each iteration.  Such "high fidelity" flats would be used for generating the B/F correction kernel, but for doing the flat-fielding correction, using `--counts_per_iter 80000 --niter=1` would be sufficient and would run in minutes rather than hours on Cori-KNL.   For flats, we've adopted the convention that the visits should be in the range `5000000`-`5999999`.
+
+Since `make_flats_multi.py` will create eimages, one can use the [`make_raw_files.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_raw_files.py) script to convert them to `raw` files that can be ingested using `obs_lsstCam`:
+```
+$ make_raw_files.py <eimage_files> --processes <num_processes> --outdir <output_dir>
+```
+Here `<eimage_files>` would be a glob pattern such as `<visit>/lsst_e*`.
+
 ## Creating calibration data products
 
 ### Repackage the phosim amplifier data
