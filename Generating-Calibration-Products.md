@@ -1,7 +1,7 @@
 
 ## Using phoSim to generate biases and darks
 
-Since these files need to be ingested into a data repo using the standard LSST Stack scripts, e.g., `ingestImages.py`, the `obshistid` for these runs should be distinct from any possible visit number.  The `minion_1016` cadence has about ~2.4M visits, so `obshistid` values of `3000000` or greater should be ok.  Also, the validity time range for the ingested calibration products is centered on the observation time, so these runs should pick an MJD around the same time as the data we want to analyze.  Below we set `mjd = 59580` which corresponds to `2022-01-01 00:00:00`, the start date of `minion_1016`.
+Since these files need to be ingested into a data repo using the standard LSST Stack scripts, e.g., `ingestImages.py`, the `obshistid` for these runs should be distinct from any possible visit number.  The `minion_1016` cadence has about ~2.4M visits, so `obshistid` values of `3000000` or greater should be ok.  Note that the `seed` should be set to the `obshistid`, following our convention for sky images, so that the random sequence is different for each visit.  Also, the validity time range for the ingested calibration products is centered on the observation time, so these runs should pick an MJD around the same time as the data we want to analyze.  Below we set `mjd = 59580` which corresponds to `2022-01-01 00:00:00`, the start date of `minion_1016`.
 
 ### Biases
 
@@ -12,6 +12,7 @@ nsnap 1
 vistime 0.0
 minsource 0
 obshistid 3000000
+seed 3000000
 mjd 59580
 ```
 
@@ -37,6 +38,7 @@ vistime 150.0
 minsource 0
 telconfig 1
 obshistid 4000000
+seed 4000000
 mjd 59580
 ```
 Example:
