@@ -68,7 +68,7 @@ $ make_flats_multi.py <visit> --processes <num_processes> --counts_per_iter 4000
 ```
 Using the default settings as shown above will create flats by adding 4000e-/pixel over 20 iterations, thereby allowing the sensor model in galsim to recompute the pixel boundary shifts from the brighter-fatter effect at each iteration.  Such "high fidelity" flats would be used for generating the B/F correction kernel, but for doing the flat-fielding correction, using `--counts_per_iter 80000 --niter=1` would be sufficient and would run in minutes rather than hours on Cori-KNL.   For flats, we've adopted the convention that the visits should be in the range `5000000`-`5999999`.
 
-Since `make_flats_multi.py` will create eimages, one can use the [`make_raw_files.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_raw_files.py) script to convert them to `raw` files that can be ingested using `obs_lsstCam`:
+Since `make_flats_multi.py` will create eimages, one can use the [`make_raw_files.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_raw_files.py) script to convert them to `raw` files that can be ingested using `obs_lsst`:
 ```
 $ make_raw_files.py <eimage_files> --processes <num_processes> --outdir <output_dir>
 ```
@@ -77,7 +77,7 @@ Here `<eimage_files>` would be a glob pattern such as `<visit>/lsst_e*`.
 ## Creating calibration data products
 
 ### Repackage the phosim amplifier data
-The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsstCam` package.  For this purpose, we use the [`phosim_repackager.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/phosim_repackager.py) script in the [`desc_sim_utils`](https://github.com/LSSTDESC/desc_sim_utils) repo:
+The phosim amplifier output data need to be repackaged into a format appropriate for use with the `obs_lsst` package.  For this purpose, we use the [`phosim_repackager.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/phosim_repackager.py) script in the [`desc_sim_utils`](https://github.com/LSSTDESC/desc_sim_utils) repo:
 ```
 $ phosim_repackager.py bias-output
 ```
@@ -85,25 +85,25 @@ This will create a directory named `<visit>-<band>` (i.e., `3000000-r` for the a
 
 ### Run the LSST Stack ingest and processing tasks
 
-Make a data repo into which to ingest the `raw` data:
+Make a data repo into which to ingest the `raw` data, selecting the mapper that corresponds to the simulated data:
 ```
 $ mkdir output
-$ echo "lsst.obs.lsstCam.LsstCamMapper" > output/_mapper
+$ echo "lsst.obs.lsst.phosim.PhosimMapper" > output/_mapper    # for phosim data
+$ echo "lsst.obs.lsst.imsim.ImsimMapper" > output/_mapper      # for imsim data
 ```
 
-Ingest the `raw` data, run `construct[Bias,Dark].py` and then ingest the data products into a calibration repository:
+Ingest the `raw` data, run `construct[Bias,Dark].py`, and then ingest the data products into a calibration repository:
 ```
-$ ingestImages.py output/ 3000000-r/*.fits --mode link
-$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000 --batch-type none
+$ ingestImages.py output/ 30000*/*.fits --mode link
+$ constructBias.py output/ --rerun jchiang/calib --longlog --id visit=3000000..3000010 --batch-type none
 $ ingestCalibs.py output/ --output CALIB --validity 4000 output/rerun/jchiang/calib/bias/2022-01-01/*.fits \
     --mode copy
 ```
-For the `construct*.py` scripts, the `--batch-type none` option may be replaced by `--cores <#cores>`.
-Note that we've used the `--mode copy` option for `ingestCalibs.py` so that the `CALIB` folder can be moved or copied to other, possibly remote, locations.  The commands for processing and ingesting the dark frames are exactly the same except replacing `bias` by `dark` and setting the visit number appropriately.
+For the image ingest, we use the glob pattern `30000*/*.fits` so that all of the bias frame visits are processed; and for the `constructBias.py` step, we use `visit=3000000..3000009` to indicate that range of visits are to be included in the bias calibration products.  In practice, all of the available visits for a given set of bias acquisitions would be included.  For the `construct*.py` scripts, the `--batch-type none` option may be replaced by `--cores <#cores>`.  Note that we've used the `--mode copy` option for `ingestCalibs.py` so that the `CALIB` folder can be moved or copied to other, possibly remote, locations.  The commands for processing and ingesting the dark frames are exactly the same except replacing `bias` by `dark` and setting the visit number appropriately.
 
 The biases, darks, and flats have to be processed and ingested fully in that order, since the subsequent data products use the prior ones in the `construct[Dark,Flat].py` execution.   For darks and flats, the `--calib` option should be added:
 ```
-$ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000 \
+$ constructDark.py output/ --rerun jchiang/calib --longlog --id visit=4000000..4000010 \
     --batch-type none --calib CALIB
 ```
 
