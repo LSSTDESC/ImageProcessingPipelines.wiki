@@ -1,5 +1,3 @@
-# DESC DC2 Run2.1i Preparation Notes -- DRAFT
-
 *Authors: Fabio Hernandez, xx, xx*
 
 *Latest revision: 2019-01-14*
