@@ -43,7 +43,7 @@ To refer to CC-IN2P3 directories relevant for this challenge we use:
 More detailed information about the working environment for LSST/DESC at CC-IN2P3 is available in [this documentation](https://doc.lsst.eu).
 
 ## Image simulation
-A dataset of simulated images will be produced at NERSC and ANL using `ImSim` (version ??).
+A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`.
 
 The repository of those images, regardless of where they are processed, is located at NERSC under directory
 
@@ -66,8 +66,7 @@ The namespace at CC-IN2P3 under that directory will mirror the one at NERSC unde
 
 ***Pending questions***:
 
-* What is the specific version of ImSim we are going to use? Should we record that information in this document?
-* Is the top directory for simulated raw data at NERSC mentionned above the correct one?
+* Is the top directory for simulated raw data at NERSC mentioned above the correct one?
 * How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.0i/Run2.1i/run201812/workpath/run/outputs` for an example of how currently the data is organized (by `<batch/<visit>` and then inside this directory the files are named by raft, sensor and filter e.g. under `.../batch_11/00693446` there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
 * How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
 
