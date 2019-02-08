@@ -66,13 +66,19 @@ There is a `make_flats.py` executable in the imSim package, but [`make_flats_mul
 ```
 $ make_flats_multi.py <visit> --processes <num_processes> --counts_per_iter 4000 --niter=20
 ```
-Using the default settings as shown above will create flats by adding 4000e-/pixel over 20 iterations, thereby allowing the sensor model in galsim to recompute the pixel boundary shifts from the brighter-fatter effect at each iteration.  Such "high fidelity" flats would be used for generating the B/F correction kernel, but for doing the flat-fielding correction, using `--counts_per_iter 80000 --niter=1` would be sufficient and would run in minutes rather than hours on Cori-KNL.   For flats, we've adopted the convention that the visits should be in the range `5000000`-`5999999`.
+For flats, we've adopted the convention that the visits should be in the range `5000000`-`5999999`.
 
-Since `make_flats_multi.py` will create eimages, one can use the [`make_raw_files.py`](https://github.com/LSSTDESC/desc_sim_utils/blob/master/bin.src/make_raw_files.py) script to convert them to `raw` files that can be ingested using `obs_lsst`:
+#### Flats for brighter-fatter kernel estimation
+Using the default settings as shown above will create flats by adding 4000 e-/pixel over 20 iterations, thereby allowing the sensor model in galsim to recompute the pixel boundary shifts from the brighter-fatter effect at each iteration.  
+
+For the brighter-fatter kernel calculation (using [`makeBrighterFatterKernel.py`](https://github.com/lsst/cp_pipe/blob/master/bin.src/makeBrighterFatterKernel.py)), Craig Lage has recommended generating 4 flat pairs at each of 5 different flux levels -- 20k, 40k, 60k, 80k, 100k e-/pixel -- for a total of 20 pairs of flats.  The flux levels would be controlled via `--niter`, i.e.,
 ```
-$ make_raw_files.py <eimage_files> --processes <num_processes> --outdir <output_dir>
+$ make_flats_multi.py 5000100 --processes <num_processes> --counts_per_iter 4000 --niter=5      # 20k e-/pixel
+$ make_flats_multi.py 5000200 --processes <num_processes> --counts_per_iter 4000 --niter=10     # 40k e-/pixel
+etc....
 ```
-Here `<eimage_files>` would be a glob pattern such as `<visit>/lsst_e*`.
+#### Flats for flat-fielding correction
+For simply doing the flat-fielding correction, we don't need the brighter-fatter to be modeled at such high fidelity, so using `--counts_per_iter 80000 --niter=1` would be sufficient. As a result, the code would run in minutes rather than hours on Cori-KNL.
 
 ## Creating calibration data products
 
