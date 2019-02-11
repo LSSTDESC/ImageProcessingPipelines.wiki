@@ -1,6 +1,6 @@
-*Authors: Fabio Hernandez, xx, xx*
+*Authors: Fabio Hernandez, Johann Cohen-Tanugi, xx*
 
-*Latest revision: 2019-01-14*
+*Latest revision: 2019-02-11*
 
 ## Introduction
 The goal of this document is to record the objectives and agreed conventions for perfoming the **DESC DC2 Run2.1i**, with a special focus on keeping the information needed for the people involved in the computing operations of this exercise.
@@ -19,9 +19,12 @@ Both the simulated images, the result of their processing and the catalogs will 
 ## Coordination team
 The DESC people coordinating this exercise are:
 
-* Person 1
-* Person 2
-* ...
+* Katrin Heitman : overall coordination
+* Jim Chiang :  Imsim/Stack expertise
+* Heather Kelly : NERSC setups and infrastructure, pipeline development; DC2-DM coordinator
+* Johann Cohen-Tanugi : CC setup and pipeline development; DC2-DM co-coordinator
+* XXXX : NERSC image simulation processing management (Antonio, Tom?)
+* XXXX : Reference catalog production (Scott?)
 
 Please contact them if you have any question.
 
