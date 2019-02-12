@@ -158,6 +158,7 @@ $IN2P3_DATAPRODUCTS/????
 
 * What is precisely the convention regarding the location of the files produced by the Butler after ingestion?
 * Can the image ingestion step made faster?
+    * HMK: Increasing the number of cores used helps, up to a point.  At NERSC on haswell or KNL, using `--cores 20` speeds things up. Also making sure to use the default `--mode link` to avoid copying the files.
 
 ### Step 2: generation of calibrated exposures
 The purpose of this step is to produce calibrated exposures.
@@ -183,6 +184,7 @@ At NERSC, calibrated exposures will be stored under:
 ***Pending questions***:
 
 * How to determine what is the right granularity for the purposes of quality assurance purposes? Is it a single visit?
+    * HMK: What number of cores are available at IN2P3 for this processing?  I think it may also be worth experimenting with using processCcd.py and setting the number of processes.  That seems to run faster than using singleFrameDriver.py in conjunction with the SRS workflow at NERSC.
 * How specifically are we going to perform the bookkeeping of this step to keep record of what visits have already been processed and what visits are pending processing?
 * Is the granularity of processing (i.e. a single visit per batch job) the right one to balance the overhead of the job lifecycle management performed by the batch system, the overhead of the workflow management system (SRS in this case) and the execution time needed by a batch job to process a single visit?
 
