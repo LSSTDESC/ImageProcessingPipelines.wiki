@@ -21,7 +21,7 @@ The DESC people coordinating this exercise are:
 
 * Katrin Heitman : overall coordination
 * Jim Chiang :  Imsim/Stack expertise
-* Heather Kelly : NERSC setups and infrastructure, pipeline development; DC2-DM coordinator
+* Heather Kelly : NERSC setups and infrastructure, pipeline development; DC2-DM co-coordinator
 * Johann Cohen-Tanugi : CC setup and pipeline development; DC2-DM co-coordinator
 * XXXX : NERSC image simulation processing management (Antonio, Tom?)
 * XXXX : Reference catalog production (Scott?)
@@ -48,10 +48,10 @@ More detailed information about the working environment for LSST/DESC at CC-IN2P
 ## Image simulation
 A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`.
 
-The repository of those images, regardless of where they are processed, is located at NERSC under directory
+The repository of those images, regardless of where they are processed, will be located at NERSC under directory
 
 ```
-/global/cscratch1/sd/desc/DC2/Run2.1i/raw
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/raw
 ```
 
 The images themselves (FITS files) and associated supporting data (e.g. centroids) will be located under that top directory, organized following some criteria still to be defined.
@@ -69,9 +69,12 @@ The namespace at CC-IN2P3 under that directory will mirror the one at NERSC unde
 
 ***Pending questions***:
 
-* Is the top directory for simulated raw data at NERSC mentioned above the correct one?
+* Is the top directory for simulated raw data at NERSC mentioned above the correct one?  
+    * HMK: corrected the simulated raw directory
 * How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.0i/Run2.1i/run201812/workpath/run/outputs` for an example of how currently the data is organized (by `<batch/<visit>` and then inside this directory the files are named by raft, sensor and filter e.g. under `.../batch_11/00693446` there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
+    * This is still being worked out. The current processing follows this directory structure mentioned above. Going forward, the Run2.1i processing will be organized by calendar year. Once we see what this new directory structure looks like the original set of Run2.1i data will be reorganized and moved to the `/global/projecta/projectdirs/production/DC2_PhoSim/Run2.1i/raw` area mentioned above.
 * How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
+    * We are going to continue using GitHub issues to initiate transfers to IN2P3.
 
 ## Calibration data
 Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are needed to be present at CC-IN2P3 so image processing can be performed.
@@ -79,7 +82,7 @@ Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are n
 At NERSC, raw calibration data will be stored under
 
 ```
-/global/cscratch1/sd/desc/DC2/Run2.1i/raw_calib
+/global/projecta/projectdirs/lsst/production/DC2_ImSIm/Run2.1i/calib_data
 ```
 
 At CC-IN2P3, **raw calibration data** will be stored under
@@ -100,6 +103,7 @@ $IN2P3_DATAPRODUCTS/CALIB
 ***Pending questions***:
 
 * What is the location at NERSC for raw calibration data?
+    * HMK: updated the location
 * Can we agree on the namespace conventions to use both at NERSC and CC-IN2P3 for raw calibration data?
 * Is the location of calibration products at CC-IN2P3 correct?
 
@@ -108,7 +112,7 @@ $IN2P3_DATAPRODUCTS/CALIB
 Reference catalogs must be present at CC-IN2P3 for image processing. Those catalogs will be stored at NERSC at
 
 ```
-???
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/ref_cats
 ```
 
 and transferred to CC-IN2P3 to be stored under
@@ -120,6 +124,7 @@ $IN2P3_DATAPRODUCTS/ref_cats
 ***Pending questions***:
 
 * What is the location of the reference catalogs at NERSC?
+    * HMK updated the location at NERSC
 * Is the location of the reference catalogs at CC-IN2P3 the correct one?
 
 
@@ -141,7 +146,7 @@ The purpose of this step is to prepare the data to be used by the LSST science p
 
 The command line task used in this step is `ingestDriver.py`.
 
-Past experience with image ingestion shows that depending on the number of files to process, this step can take long time. Some experimentation is required to explore how this step can be improved, for instance, by ingesting several file sets in parallel, and intelligently merging the results into a single registry.
+Past experience with image ingestion shows that depending on the number of files to process, this step can take a long time. Some experimentation is required to explore how this step can be improved, for instance, by ingesting several file sets in parallel, and intelligently merging the results into a single registry.
 
 The output of this step is a registry understandable by the Data Butler. That output will be located at
 
