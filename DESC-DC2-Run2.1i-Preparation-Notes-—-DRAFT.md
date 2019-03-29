@@ -46,12 +46,12 @@ To refer to CC-IN2P3 directories relevant for this challenge we use:
 More detailed information about the working environment for LSST/DESC at CC-IN2P3 is available in [this documentation](https://doc.lsst.eu).
 
 ## Image simulation
-A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`.
+A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`. (is this the correct version of imSim??)
 
 The repository of those images, regardless of where they are processed, will be located at NERSC under directory
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/raw
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/raw_files
 ```
 
 The images themselves (FITS files) and associated supporting data (e.g. centroids) will be located under that top directory, organized following some criteria still to be defined.
@@ -61,7 +61,7 @@ The data resulting of the simulation process will be progressively transferred f
 At CC-IN2P3, the **simulated datasets** will be stored under
 
 ```
-$IN2P3_DATASETS/raw
+$IN2P3_DATASETS/raw_files
 ```
 
 The namespace at CC-IN2P3 under that directory will mirror the one at NERSC under the top directory at that site. Note that this is not strictly necessary for the image processing software to work, but is considered useful for humans.
@@ -72,9 +72,9 @@ The namespace at CC-IN2P3 under that directory will mirror the one at NERSC unde
 * Is the top directory for simulated raw data at NERSC mentioned above the correct one?  
     * HMK: corrected the simulated raw directory
 * How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.0i/Run2.1i/run201812/workpath/run/outputs` for an example of how currently the data is organized (by `<batch/<visit>` and then inside this directory the files are named by raft, sensor and filter e.g. under `.../batch_11/00693446` there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
-    * This is still being worked out. The current processing follows this directory structure mentioned above. Going forward, the Run2.1i processing will be organized by calendar year. Once we see what this new directory structure looks like the original set of Run2.1i data will be reorganized and moved to the `/global/projecta/projectdirs/production/DC2_PhoSim/Run2.1i/raw` area mentioned above.
+    * This is still being worked out. The current processing follows this directory structure mentioned above. Going forward, the Run2.1i processing will be organized by calendar year. Once we see what this new directory structure looks like the original set of Run2.1i data will be reorganized and moved to the `/global/projecta/projectdirs/production/DC2_PhoSim/Run2.1i/raw_files` area mentioned above.
 * How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
-    * We are going to continue using GitHub issues to initiate transfers to IN2P3.
+    * We hope to utilize the new DB under development for Run2.1i production that will include information about completed visits.
 
 ## Calibration data
 Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are needed to be present at CC-IN2P3 so image processing can be performed.
@@ -82,7 +82,7 @@ Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are n
 At NERSC, raw calibration data will be stored under
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSIm/Run2.1i/calib_data
+/global/projecta/projectdirs/lsst/production/DC2_ImSIm/Run2.1i/calib_raw_files
 ```
 
 At CC-IN2P3, **raw calibration data** will be stored under
@@ -157,6 +157,7 @@ $IN2P3_DATAPRODUCTS/????
 ***Pending questions***:
 
 * What is precisely the convention regarding the location of the files produced by the Butler after ingestion?
+    * `repo/raw`
 * Can the image ingestion step made faster?
     * HMK: Increasing the number of cores used helps, up to a point.  At NERSC on haswell or KNL, using `--cores 20` speeds things up. Also making sure to use the default `--mode link` to avoid copying the files.
 
@@ -204,7 +205,7 @@ $IN2P3_DATAPRODUCTS/rerun/????
 
 * What is the location of the coadded images?
 * Is the the data produced in this step to be transferred to NERSC? If so, how do we determine when we can trigger the transfers?
-
+* Is 8 cores the most that is available for this processing step at IN2P3?
 
 ### Step 4: multi-band processing
 The purpose of this step is to produce ...
