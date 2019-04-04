@@ -82,7 +82,7 @@ Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are n
 At NERSC, raw calibration data will be stored under
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSIm/Run2.1i/calib_raw_files
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/calib_raw_files
 ```
 
 At CC-IN2P3, **raw calibration data** will be stored under
