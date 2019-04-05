@@ -45,6 +45,13 @@ To refer to CC-IN2P3 directories relevant for this challenge we use:
 
 More detailed information about the working environment for LSST/DESC at CC-IN2P3 is available in [this documentation](https://doc.lsst.eu).
 
+## Software Versions
+`imSim v0.4.0` ??
+
+`lsst_distrib w_2019_14`  TBD
+
+`LSSTDESC/ImageProcessingPiplines branch dc2/run2.1`
+
 ## Image simulation
 A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`. (is this the correct version of imSim??)
 
@@ -84,6 +91,11 @@ At NERSC, raw calibration data will be stored under
 ```
 /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/calib_raw_files
 ```
+At NERSC, calibration products will be stored under
+
+```
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/CALIB
+```
 
 At CC-IN2P3, **raw calibration data** will be stored under
 
@@ -120,6 +132,11 @@ and transferred to CC-IN2P3 to be stored under
 ```
 $IN2P3_DATAPRODUCTS/ref_cats
 ```
+For use in DM processing, the reference catalog is first ingested into a DMstack repository using the `ingestReferenceCatalog.py` task in conjunction with our own configuration file, [DC2_run21_ingestRefConfig.py](https://github.com/LSSTDESC/ImageProcessingPipelines/blob/dc2/run2.1/configs/DC2_run21_ingestRefConfig.py), stored in the `LSSTDESC/ImageProcessingPipelines` repository.  The output of this ingest will be stored under
+
+```
+$IN2P3_DATAPRODUCTS/ref_cats/cal_ref_cat
+```
 
 ***Pending questions***:
 
@@ -141,6 +158,24 @@ The compute nodes of the batch farm use the agreed version(s) of LSST science pi
 
 (see [sw.lsst.eu](https://sw.lsst.eu) for details).
 
+### DM processing configuration
+The default set of configuration files is stored in the DMstack `obs_lsst` package under `obs_lsst/config`.
+
+### Step 0: repository management
+Setting up a DM repository area requires some preliminary steps which may be performed either by a setup script or the workflow.  
+
+#### Repository Naming convention and Initial Preparation
+We will name our repositories, after the release of the DMstack used for processing, i.e. `w_2019_14`. In the document, this will be generically referred to as `repo`.
+
+Underneath the `repo` directory, there needs to be a file named `_mapper` which is used by the DMstack code to identify the type of data being processing.  For imSim data, `_mapper` contains one line: 
+```
+lsst.obs.lsst.imsim.ImsimMapper
+```
+
+Alongside the `_mapper` file, a copy of the `CALIB` directory is added.
+
+The `ref_cats` directory is also copied into this top-level directory.
+
 ### Step 1: image ingestion
 The purpose of this step is to prepare the data to be used by the LSST science pipelines. In particular, in this step we generate the data necessary for the *Data Butler* to determine the physical location of the simulated images and their contents.
 
@@ -151,7 +186,7 @@ Past experience with image ingestion shows that depending on the number of files
 The output of this step is a registry understandable by the Data Butler. That output will be located at
 
 ```
-$IN2P3_DATAPRODUCTS/????
+$IN2P3_DATAPRODUCTS/????/repo/raw
 ```
 
 ***Pending questions***:
@@ -169,17 +204,17 @@ The command line task used in this step is `singleFrameDriver.py`. In a batch jo
 The output of this step are calibrated exposures which will be located at:
 
 ```
-$IN2P3_DATAPRODUCTS/rerun/????
+$IN2P3_DATAPRODUCTS/???/repo/rerun/calexp-v#
 ```
 
 It seems desirable that (at least a subset of) the calibrated exposures produced in this step be promptly transferred to NERSC for purposes of quality assurance by scientist who will inspect them.
 
-In this step, in addition to the calibrated exposures themselves, we need some bookkeeping to keep track of the visits which processed have been finished and somehow determine the list of files which where produced by the processing of each of those visits, so that we can trigger the transfer of those files to NERSC.
+In this step, in addition to the calibrated exposures themselves, we need some bookkeeping to keep track of the visits where processing has finished and somehow determine the list of files which where produced by the processing of each of those visits, so that we can trigger the transfer of those files to NERSC.
 
 At NERSC, calibrated exposures will be stored under:
 
 ```
-????
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/desc_dm_drp/<repoName>/rerun/calexp-v#
 ```
 
 ***Pending questions***:
@@ -198,7 +233,7 @@ The command line task used in this step is `coaddDriver.py`. Each tract is proce
 The data resulting from this step is stored at CC-IN2P3 at:
 
 ```
-$IN2P3_DATAPRODUCTS/rerun/????
+$IN2P3_DATAPRODUCTS/???/repo/rerun/coadd-v#
 ```
 
 ***Pending questions***:
@@ -215,7 +250,7 @@ The command line task used in this step is `multibandDriver.py`. The processing 
 The output of this step is stored at CC-IN2P3 at:
 
 ```
-$IN2P3_DATAPRODUCTS/rerun/????
+$IN2P3_DATAPRODUCTS/???/repo/rerun/multiband-v#
 ```
 
 
