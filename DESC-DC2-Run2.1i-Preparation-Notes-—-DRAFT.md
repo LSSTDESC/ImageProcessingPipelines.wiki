@@ -48,7 +48,7 @@ More detailed information about the working environment for LSST/DESC at CC-IN2P
 ## Software Versions
 `imSim v0.4.0` ??
 
-`lsst_distrib w_2019_14`  TBD
+`lsst_distrib w_2019_17`  TBD
 
 `LSSTDESC/ImageProcessingPiplines branch dc2/run2.1`
 
@@ -58,12 +58,20 @@ A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.
 The repository of those images, regardless of where they are processed, will be located at NERSC under directory
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/raw_files
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/
 ```
 
 The images themselves (FITS files) and associated supporting data (e.g. centroids) will be located under that top directory, organized following some criteria still to be defined.
 
-The data resulting of the simulation process will be progressively transferred from NERSC to CC-IN2P3 to be processed there. It is desirable these transfers to be triggered as soon as a coherent subset of images (and their necessary supporting data, if any) is present at NERSC.
+The first two years are available here:
+
+```
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/Run2.1i-y2-wfd/outputs
+```
+
+The data resulting of the simulation process will be progressively transferred from NERSC to CC-IN2P3 to be processed there. It is desirable these transfers to be triggered as soon as a coherent subset of images (and their necessary supporting data, if any) is present at NERSC.  
+
+A SQLite database is available at NERSC containing both `visits` and `files` tables which indicate the status of the processing and any quality control checking performed on the files.
 
 At CC-IN2P3, the **simulated datasets** will be stored under
 
@@ -78,8 +86,7 @@ The namespace at CC-IN2P3 under that directory will mirror the one at NERSC unde
 
 * Is the top directory for simulated raw data at NERSC mentioned above the correct one?  
     * HMK: corrected the simulated raw directory
-* How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.0i/Run2.1i/run201812/workpath/run/outputs` for an example of how currently the data is organized (by `<batch/<visit>` and then inside this directory the files are named by raft, sensor and filter e.g. under `.../batch_11/00693446` there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
-    * This is still being worked out. The current processing follows this directory structure mentioned above. Going forward, the Run2.1i processing will be organized by calendar year. Once we see what this new directory structure looks like the original set of Run2.1i data will be reorganized and moved to the `/global/projecta/projectdirs/production/DC2_PhoSim/Run2.1i/raw_files` area mentioned above.
+* How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.1i/Run2.1i-y2-wfd/outputs` for an example of how currently the data is organized (by sets of visits and then under each individual visit directory the files are named by raft, sensor and filter e.g. there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
 * How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
     * We hope to utilize the new DB under development for Run2.1i production that will include information about completed visits.
 
@@ -114,8 +121,6 @@ $IN2P3_DATAPRODUCTS/CALIB
 
 ***Pending questions***:
 
-* What is the location at NERSC for raw calibration data?
-    * HMK: updated the location
 * Can we agree on the namespace conventions to use both at NERSC and CC-IN2P3 for raw calibration data?
 * Is the location of calibration products at CC-IN2P3 correct?
 
@@ -140,8 +145,6 @@ $IN2P3_DATAPRODUCTS/ref_cats/cal_ref_cat
 
 ***Pending questions***:
 
-* What is the location of the reference catalogs at NERSC?
-    * HMK updated the location at NERSC
 * Is the location of the reference catalogs at CC-IN2P3 the correct one?
 
 
