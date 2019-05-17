@@ -1,4 +1,4 @@
-*Authors: Fabio Hernandez, Johann Cohen-Tanugi, xx*
+*Authors: Fabio Hernandez, Johann Cohen-Tanugi, Heather Kelly, xx*
 
 *Latest revision: 2019-02-11*
 
@@ -58,7 +58,7 @@ A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.
 The repository of those images, regardless of where they are processed, will be located at NERSC under directory
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim
 ```
 
 The images themselves (FITS files) and associated supporting data (e.g. centroids) will be located under that top directory, organized following some criteria still to be defined.
@@ -66,17 +66,21 @@ The images themselves (FITS files) and associated supporting data (e.g. centroid
 The first two years are available here:
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/Run2.1i-y2-wfd/outputs
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim/y1-y2-wfd
 ```
 
 The data resulting of the simulation process will be progressively transferred from NERSC to CC-IN2P3 to be processed there. It is desirable these transfers to be triggered as soon as a coherent subset of images (and their necessary supporting data, if any) is present at NERSC.  
 
-A SQLite database is available at NERSC containing both `visits` and `files` tables which indicate the status of the processing and any quality control checking performed on the files.
+A SQLite database is available at NERSC containing both `visits` and `files` tables which indicate the status of the processing and any quality control checking performed on the files. This database is located at:
+
+```
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim/sqlite_tracking_v1.db
+```
 
 At CC-IN2P3, the **simulated datasets** will be stored under
 
 ```
-$IN2P3_DATASETS/raw_files
+$IN2P3_DATASETS/sim
 ```
 
 The namespace at CC-IN2P3 under that directory will mirror the one at NERSC under the top directory at that site. Note that this is not strictly necessary for the image processing software to work, but is considered useful for humans.
@@ -86,12 +90,12 @@ The namespace at CC-IN2P3 under that directory will mirror the one at NERSC unde
 
 * Is the top directory for simulated raw data at NERSC mentioned above the correct one?  
     * HMK: corrected the simulated raw directory
-* How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.1i/Run2.1i-y2-wfd/outputs` for an example of how currently the data is organized (by sets of visits and then under each individual visit directory the files are named by raft, sensor and filter e.g. there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
+* How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.1i/sim/y1-y2-wfd` for an example of how currently the data is organized (by sets of visits and then under each individual visit directory the files are named by raft, sensor and filter e.g. there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
 * How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
     * We hope to utilize the new DB under development for Run2.1i production that will include information about completed visits.
 
 ## Calibration data
-Several types of calibration data (e.g. bias, dark, flat, kernel BF, etc.) are needed to be present at CC-IN2P3 so image processing can be performed.
+Several types of calibration data (e.g. bias, dark, flat, BF kernels, etc.) are needed to be present at CC-IN2P3 so image processing can be performed.
 
 At NERSC, raw calibration data will be stored under
 
@@ -102,6 +106,11 @@ At NERSC, calibration products will be stored under
 
 ```
 /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/CALIB
+```
+At NERSC, the Brighter Fatter kernels are available under
+
+```
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/CALIB/bfkernels-v1/calibrations
 ```
 
 At CC-IN2P3, **raw calibration data** will be stored under
@@ -179,6 +188,8 @@ Alongside the `_mapper` file, a copy of the `CALIB` directory is added.
 
 The `ref_cats` directory is also copied into this top-level directory.
 
+The Brighter Fatter kernels are stored under this top-level directory in a `calibrations` subdirectory which is dictated by the configuration in the `obs_lsst` `lsstCamMapper.yaml` file.
+
 ### Step 1: image ingestion
 The purpose of this step is to prepare the data to be used by the LSST science pipelines. In particular, in this step we generate the data necessary for the *Data Butler* to determine the physical location of the simulated images and their contents.
 
@@ -227,6 +238,8 @@ At NERSC, calibrated exposures will be stored under:
 * How specifically are we going to perform the bookkeeping of this step to keep record of what visits have already been processed and what visits are pending processing?
 * Is the granularity of processing (i.e. a single visit per batch job) the right one to balance the overhead of the job lifecycle management performed by the batch system, the overhead of the workflow management system (SRS in this case) and the execution time needed by a batch job to process a single visit?
 
+### Step 2a: sky correction 
+TBD
 
 ### Step 3: image coaddition
 The purpose of this step is to produce coadded images and to detect sources. The processing is performed for each filter separately.
