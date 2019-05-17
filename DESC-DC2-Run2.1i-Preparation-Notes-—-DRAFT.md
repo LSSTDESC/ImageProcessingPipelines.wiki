@@ -289,7 +289,16 @@ To be filled by @airnandez
 The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain the following files and directories that need to be replicated or documented in the NERSC top directory: `CALIB`, `calibrations` and `ref_cats` directories, and `_mapper` and `registry.sqlite3` files. A given production will also include one or several directories under the `rerun` directory located in the top directory. While their naming will have to be provided before the transfer, there should be : 
 * a "calexp" directory where the following directories and files will be transferred
 
-   * to be filled
+   * calexp
+   * config
+   * repositoryCfg.yaml
+   * singleFrameDriver_metadata
+   * src
+   * tracts_mapping.sqlite3
+   * srcMatch
+   * schema
+   * if they exist: calexp_camera and skyCorr
+
 
 * a "coadd" directory where the following directories and files will be transferred
 
