@@ -302,4 +302,8 @@ The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain th
 
 * a "coadd" directory where the following directories and files will be transferred
 
-   * to be filled
+   * config
+   * deepCoadd
+   * deepCoadd-results
+   * repositoryCfg.yaml
+   * schema
