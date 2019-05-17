@@ -41,7 +41,7 @@ To refer to CC-IN2P3 directories relevant for this challenge we use:
 | Key                  | Directory path                            |
 |---------------------:|:------------------------------------------|
 | `IN2P3_DATASETS`     | `/sps/lsst/datasets/desc/DC2/Run2.1i`     |
-| `IN2P3_DATAPRODUCTS` | `/sps/lsst/dataproducts/desc/DC2/Run2.1i` |
+| `IN2P3_DATAPRODUCTS` | `/sps/lsst/dataproducts/desc/DC2/Run2.1i/<stack version identifier>` |
 
 More detailed information about the working environment for LSST/DESC at CC-IN2P3 is available in [this documentation](https://doc.lsst.eu).
 
