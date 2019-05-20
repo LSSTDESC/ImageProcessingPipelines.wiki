@@ -1,6 +1,6 @@
 *Authors: Fabio Hernandez, Johann Cohen-Tanugi, Heather Kelly, xx*
 
-*Latest revision: 2019-02-11*
+*Latest revision: 2019-05-20*
 
 ## Introduction
 The goal of this document is to record the objectives and agreed conventions for perfoming the **DESC DC2 Run2.1i**, with a special focus on keeping the information needed for the people involved in the computing operations of this exercise.
@@ -46,14 +46,14 @@ To refer to CC-IN2P3 directories relevant for this challenge we use:
 More detailed information about the working environment for LSST/DESC at CC-IN2P3 is available in [this documentation](https://doc.lsst.eu).
 
 ## Software Versions
-`imSim v0.4.0` ??
+`imsim v0.5.0`
 
 `lsst_distrib w_2019_17`  TBD
 
 `LSSTDESC/ImageProcessingPiplines branch dc2/run2.1`
 
 ## Image simulation
-A dataset of simulated images will be produced at NERSC and ANL using `imSim v0.4.0`. (is this the correct version of imSim??)
+A dataset of simulated images will be produced at NERSC and ANL using `imsim v0.5.0`.
 
 The repository of those images, regardless of where they are processed, will be located at NERSC under directory
 
@@ -61,21 +61,25 @@ The repository of those images, regardless of where they are processed, will be 
 /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim
 ```
 
-The images themselves (FITS files) and associated supporting data (e.g. centroids) will be located under that top directory, organized following some criteria still to be defined.
+The images themselves (FITS files) and associated supporting data (e.g. centroids) are located under that top directory. Under that directory, the simulated data is organized per year(s) with explicit naming for each directory (e.g. `y1-y2-wfd`, `y3-wfd`, etc.). Under that year directory, there is a directory per range of visits (e.g. `00000000to00071840`) and inside it there is a directory per visit, named after the visit identifier (e.g. `00002168`). All the files belonging to the same visit (images, centroids, checkpoints, etc.) are located under a single directory.
 
-The first two years are available here:
+For instance, files belonging to visit `00002168` are located as shown below:
 
 ```
-/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim/y1-y2-wfd
+/global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim
+`-- y1-y2-wfd
+    `-- 00000000to00071840
+        `-- 00002168
+            `-- lsst_a_2168_*.fits
 ```
 
-The data resulting of the simulation process will be progressively transferred from NERSC to CC-IN2P3 to be processed there. It is desirable these transfers to be triggered as soon as a coherent subset of images (and their necessary supporting data, if any) is present at NERSC.  
-
-A SQLite database is available at NERSC containing both `visits` and `files` tables which indicate the status of the processing and any quality control checking performed on the files. This database is located at:
+In addition, a SQLite database is used for keeping track of the progress of the simulation campaign. This database contains information about the visits already simulated, the files belonging to each visit and the status of the quality control checking performed on each file, among other things (the details of the database schema are discussed in [this issue](https://github.com/LSSTDESC/ALCF_1.2i/issues/33). This database is located at NERSC at path:
 
 ```
 /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim/sqlite_tracking_v1.db
 ```
+
+The data resulting of the simulation process is progressively transferred from NERSC to CC-IN2P3 to be processed there. The information in the database is used to drive the transfer process and therefore to determine the files that need to be transferred to CC-IN2P3.
 
 At CC-IN2P3, the **simulated datasets** will be stored under
 
@@ -83,16 +87,7 @@ At CC-IN2P3, the **simulated datasets** will be stored under
 $IN2P3_DATASETS/sim
 ```
 
-The namespace at CC-IN2P3 under that directory will mirror the one at NERSC under the top directory at that site. Note that this is not strictly necessary for the image processing software to work, but is considered useful for humans.
-
-
-***Pending questions***:
-
-* Is the top directory for simulated raw data at NERSC mentioned above the correct one?  
-    * HMK: corrected the simulated raw directory
-* How the simulated images will be organized under the top directory (by site of production, by visit, by tract, by patch, etc.)? See `/global/cscratch1/sd/desc/DC2/Run2.1i/sim/y1-y2-wfd` for an example of how currently the data is organized (by sets of visits and then under each individual visit directory the files are named by raft, sensor and filter e.g. there are `lsst_a_693446_R01_S12_i.fits` and `centroid_693446_R01_S12_i.txt.gz`).
-* How will we determine that a particular subset of the images present at NERSC are ready to be transferred to CC-IN2P3 and what files/directories belonging to that subset can be transferred?
-    * We hope to utilize the new DB under development for Run2.1i production that will include information about completed visits.
+The namespace at CC-IN2P3 under that directory will mirror the one under the top directory at NERSC. Note that this is not strictly necessary for the image processing software to work, but is considered useful for humans.
 
 ## Calibration data
 Several types of calibration data (e.g. bias, dark, flat, BF kernels, etc.) are needed to be present at CC-IN2P3 so image processing can be performed.
