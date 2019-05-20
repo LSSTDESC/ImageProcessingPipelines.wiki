@@ -73,7 +73,7 @@ For instance, files belonging to visit `00002168` are located as shown below:
             `-- lsst_a_2168_*.fits
 ```
 
-In addition, a SQLite database is used for keeping track of the progress of the simulation campaign. This database contains information about the visits already simulated, the files belonging to each visit and the status of the quality control checking performed on each file, among other things (the details of the database schema are discussed in [this issue](https://github.com/LSSTDESC/ALCF_1.2i/issues/33). This database is located at NERSC at path:
+In addition, a SQLite database is used for keeping track of the progress of the simulation campaign. This database contains information about the visits already simulated, the files belonging to each visit and the status of the quality control checking performed on each file, among other things. The details of the database schema are discussed in [this issue](https://github.com/LSSTDESC/ALCF_1.2i/issues/33). This database is located at NERSC at path:
 
 ```
 /global/projecta/projectdirs/lsst/production/DC2_ImSim/Run2.1i/sim/sqlite_tracking_v1.db
