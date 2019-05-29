@@ -299,6 +299,8 @@ The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain th
 
    * calexp
    * config
+   * deepCoadd
+   * icSrc
    * repositoryCfg.yaml
    * singleFrameDriver_metadata
    * src
@@ -306,12 +308,17 @@ The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain th
    * srcMatch
    * schema
    * if they exist: calexp_camera and skyCorr
+   * Excluding
+     * postISRCCD
 
 
 * a "coadd" directory where the following directories and files will be transferred
 
    * config
    * deepCoadd
+       * Excluding
+           * `deepCoadd/<filter>/<tract>/<patch>/warp-*`
+           * `deepCoadd/<filter>/<tract>/<patch>/psfMatchedWarp-*`
    * deepCoadd-results
    * repositoryCfg.yaml
    * schema
