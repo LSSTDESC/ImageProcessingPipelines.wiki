@@ -286,10 +286,6 @@ $IN2P3_DATAPRODUCTS/????
 
 ### Step 6: Transfer
 
-***Transfer protocol description***
-
-To be filled by @airnandez
-
 ***Content of transfer for a given production at CC***
 
 The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain the following files and directories that need to be replicated or documented in the NERSC top directory: 
@@ -297,11 +293,12 @@ The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain th
 * `calibrations/`
 * `dpdd/`
 * `ref_cats/`
-* `_mapper`
 * `registry.sqlite3`
+* `_mapper`
 
-A given production will also include one or several directories under the `rerun/` directory located in the top directory. While their naming will have to be provided before the transfer, there should be : 
-* a "calexp" directory where the following directories and files will be transferred
+A given production will also include one or several directories under the `rerun/` directory located in the top directory. While their naming will have to be provided before the transfer, there should be: 
+
+* a *"calexp"* directory where the following directories and files will be transferred
 
    * `calexp/`
    * `calexp_camera/` (may not exist)
@@ -318,9 +315,10 @@ A given production will also include one or several directories under the `rerun
    * Excluding
      * `postISRCCD/`
 
-* a "coadd" directory where the following directories and files will be transferred
+* a *"coadd"* directory where the following directories and files will be transferred
 
    * `config/`
+      * Excluding: `coaddDriver.py~*`
    * `deepCoadd/`
        * Excluding
            * `deepCoadd/<filter>/<tract>/<patch>/warp-*`
