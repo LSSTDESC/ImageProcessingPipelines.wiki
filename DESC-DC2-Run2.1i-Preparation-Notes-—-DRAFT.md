@@ -1,7 +1,5 @@
 *Authors: Fabio Hernandez, Johann Cohen-Tanugi, Heather Kelly, xx*
 
-*Latest revision: 2019-05-20*
-
 ## Introduction
 The goal of this document is to record the objectives and agreed conventions for perfoming the **DESC DC2 Run2.1i**, with a special focus on keeping the information needed for the people involved in the computing operations of this exercise.
 
@@ -295,38 +293,38 @@ To be filled by @airnandez
 ***Content of transfer for a given production at CC***
 
 The top directory at CC will always be `$IN2P3_DATAPRODUCTS`. It will contain the following files and directories that need to be replicated or documented in the NERSC top directory: 
-* `CALIB`
-* `calibrations`
-* `dpdd`
-* `ref_cats`
+* `CALIB/`
+* `calibrations/`
+* `dpdd/`
+* `ref_cats/`
 * `_mapper`
 * `registry.sqlite3`
 
-A given production will also include one or several directories under the `rerun` directory located in the top directory. While their naming will have to be provided before the transfer, there should be : 
+A given production will also include one or several directories under the `rerun/` directory located in the top directory. While their naming will have to be provided before the transfer, there should be : 
 * a "calexp" directory where the following directories and files will be transferred
 
-   * calexp
-   * config
-   * deepCoadd
-   * icSrc
-   * repositoryCfg.yaml
-   * singleFrameDriver_metadata
-   * src
-   * tracts_mapping.sqlite3
-   * srcMatch
-   * schema
-   * if they exist: calexp_camera and skyCorr
+   * `calexp/`
+   * `calexp_camera/` (may not exist)
+   * `config/`
+   * `deepCoadd/`
+   * `icSrc/`
+   * `repositoryCfg.yaml
+   * `schema/`
+   * `singleFrameDriver_metadata/`
+   * `skyCorr/` (may not exist)
+   * `src/`
+   * `srcMatch/`
+   * `tracts_mapping.sqlite3`
    * Excluding
-     * postISRCCD
-
+     * `postISRCCD/`
 
 * a "coadd" directory where the following directories and files will be transferred
 
-   * config
-   * deepCoadd
+   * `config/`
+   * `deepCoadd/`
        * Excluding
            * `deepCoadd/<filter>/<tract>/<patch>/warp-*`
            * `deepCoadd/<filter>/<tract>/<patch>/psfMatchedWarp-*`
-   * deepCoadd-results
-   * repositoryCfg.yaml
-   * schema
+   * `deepCoadd-results/`
+   * `repositoryCfg.yaml`
+   * `schema/`
