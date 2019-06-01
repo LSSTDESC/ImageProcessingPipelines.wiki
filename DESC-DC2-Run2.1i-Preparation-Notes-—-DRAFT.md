@@ -284,7 +284,7 @@ $IN2P3_DATAPRODUCTS/????
 * What is the location of the catalog files?
 * When the data produced in this step will be transferred to NERSC?
 
-### Step 6: Transfer
+### Step 6: Transfer of data products to NERSC
 
 ***Content of transfer for a given production at CC***
 
