@@ -308,7 +308,7 @@ A given production will also include one or several directories under the `rerun
    * `config/`
    * `deepCoadd/`
    * `icSrc/`
-   * `repositoryCfg.yaml
+   * `repositoryCfg.yaml`
    * `schema/`
    * `singleFrameDriver_metadata/`
    * `skyCorr/` (may not exist)
