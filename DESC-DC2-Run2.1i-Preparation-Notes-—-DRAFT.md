@@ -312,7 +312,7 @@ A given production will also include one or several directories under the `rerun
    * `srcMatch/`
    * `tracts_mapping.sqlite3`
    * Excluding
-     * `calexp_camera`
+     * `calexp_camera/`
      * `postISRCCD/`
 
 * a *"coadd"* directory where the following directories and files will be transferred
