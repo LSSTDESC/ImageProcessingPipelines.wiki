@@ -301,7 +301,6 @@ A given production will also include one or several directories under the `rerun
 * a *"calexp"* directory where the following directories and files will be transferred
 
    * `calexp/`
-   * `calexp_camera/` (may not exist)
    * `config/`
    * `deepCoadd/`
    * `icSrc/`
@@ -313,6 +312,7 @@ A given production will also include one or several directories under the `rerun
    * `srcMatch/`
    * `tracts_mapping.sqlite3`
    * Excluding
+     * `calexp_camera`
      * `postISRCCD/`
 
 * a *"coadd"* directory where the following directories and files will be transferred
