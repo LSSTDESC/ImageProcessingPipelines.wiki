@@ -163,6 +163,18 @@ The compute nodes of the batch farm use the agreed version(s) of LSST science pi
 
 (see [sw.lsst.eu](https://sw.lsst.eu) for details).
 
+### DM Processing Naming Convention
+* We will use labels such as (dr1, dr2, dr3, y1, y2, ...) to refer to different choices of subsets of data to analyze.
+* We will use v1, v2, v3 to refer to different pipeline processing versions/configs.
+
+| DPDD Label | DM Rerun Label | Time Range | Description                   |
+| ---------- | -------------- | ---------- | ----------------------------- |
+| dr1a_v1    | coadd-dr1a-v1  | 1st 6 mths | currently coadd-v1            |
+| dr1b_v1    | coadd-dr1b-v1  | 6 mths     |                               | 
+| dr2_v1     | coadd-dr2-v1   | 1st year   |                               |
+| dr3_v1     | coadd-dr3-v1   | 1st 2 years|                               |
+| dr4_v1     | coadd-dr4-v1   | 1st 3 years|                               |     
+
 ### DM processing configuration
 The default set of configuration files is stored in the DMstack `obs_lsst` package under `obs_lsst/config`.
 
