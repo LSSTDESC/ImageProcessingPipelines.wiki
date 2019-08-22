@@ -57,6 +57,18 @@ We use the `the dc2/run2.1 branch of obs_lsst <https://github.com/lsst/obs_lsst.
 
 Now whenever we setup the stack, we must `setup lsst_distrib` AND `setup obs_lsst 2017.02.08.twinkles-1-g480d760 -t <original DM tag>`
 
+ImageProcessingPiplines
+-----------------------
+
+There are DESC specific configurations and scripts that are stored in the IPP repo.  These are used during DM DRP processing and need to be available.
+
+.. code-block:: bash
+   :name: ipp-install
+
+    git clone https://github.com/LSSTDESC/ImageProcessingPipelines
+    cd ImageProcessingPipelines
+    git checkout dc2/run2.1
+
 SRS Workflow
 ------------
 The workflow files are stored in this repo, currently in the `dc2/run2.1` branch under `workflows/srs`, see the READMEs in those directories for a general explanation of their organization. Since we are running the jobs at NERSC and using the SRS Workflow, we set up the tasks at SLAC and install the scripts at NERSC.
