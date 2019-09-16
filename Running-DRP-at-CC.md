@@ -21,3 +21,10 @@ This is `IN2P3_DATAPRODUCTS`, typically `/sps/lsst/dataproducts/desc/DC2/<prod m
 - Go to the DESC SRS Admin page, and under "CREATE STREAM" choose the task to be run in the menu, set the stream number (typically -1 to increament automatically) and enter in the Args box the line `LOCAL_CONFIG="<path to the stream_config.sh script> arg1 arg2..."` where arg1 arg2 are optional shell script arguments. *Mind the double quotes!*
 
 # Structure of the stream_config script
+[TO DO]
+
+# Some monitoring tools at CC
+- SPS storage: https://ccspsmon.in2p3.fr/fi/?s=lsst&t=weekly&m=sfre ou plus généralement https://ccspsmon.in2p3.fr/fi/?s=lsst
+- global monitoring (restricted): https://mon.lsst.eu
+- Batch jobs allocated/used : https://cctools.in2p3.fr/mrtguser/mrtguser/lsst/sge_objectives_lsst.html
+- CVMFS repository browser : http://cernvm-monitor.cern.ch/cvmfs-monitor/cb/browser/sw.lsst.eu/latest//linux-x86_64/lsst_distrib
