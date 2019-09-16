@@ -24,7 +24,7 @@ This is `IN2P3_DATAPRODUCTS`, typically `/sps/lsst/dataproducts/desc/DC2/<prod m
 [TO DO]
 
 # Some monitoring tools at CC
-- SPS storage: https://ccspsmon.in2p3.fr/fi/?s=lsst&t=weekly&m=sfre ou plus généralement https://ccspsmon.in2p3.fr/fi/?s=lsst
+- SPS storage: https://ccspsmon.in2p3.fr/fi/?s=lsst&t=weekly&m=sfre or more generally https://ccspsmon.in2p3.fr/fi/?s=lsst
 - global monitoring (restricted): https://mon.lsst.eu
 - Batch jobs allocated/used : https://cctools.in2p3.fr/mrtguser/mrtguser/lsst/sge_objectives_lsst.html
 - CVMFS repository browser : http://cernvm-monitor.cern.ch/cvmfs-monitor/cb/browser/sw.lsst.eu/latest//linux-x86_64/lsst_distrib
