@@ -1,14 +1,14 @@
 # Infrastructure
-The access of SRS-P2 to the CC-IN2P3 proceeds through a VM named ccosvms0136, where the SRS-P2 runs. It listens on ports 1096 (perhaps not needed anymore) 1097 1099 coming from 134.79.129.63, aka scalnx-v01.slac.stanford.edu.
+The access of SRS-P2 to the CC-IN2P3 proceeds through a VM named ccosvms0174, where the SRS-P2 runs. It listens on ports 1096 (perhaps not needed anymore) 1097 1099 coming from 134.79.129.63, aka scalnx-v01.slac.stanford.edu.
 
 The submitting login is named descprod, which only exists in the VM (not a global CC unix account). To switch to descprod, you need to `sudo -u descprod -i` assuming that you are in the list of authorized sudoers for descprod (as of this writeup users tanugi, fouchez, nchotard, gris, jreyes, vulpescu, fabio).
 
-It may be needed to restart the SRS services on the VM, in which case as `descprod` go to `/home/descprod/Pipeline2/bsub` and launch `./srs-sub-dev`.
+It may be needed to restart the SRS services on the VM, in which case as `descprod` go to `~descprod/Pipeline2/bsub` and launch `./srs-sub-dev`.
 
 ## Execution
 The user who launches the daemon is the owner of the submitted jobs. In that respect, `descprod` or `lsstprod` can both end up sending jobs. The added subtlety is that each do so with its own policy flag, either `P_lsst_desc` or `P_lsst_prod`. This is added to the batch command builder in `./srs-sub-dev`:
 
-`/usr/bin/java -verbose -Djava.util.logging.config.file=/home/descprod/Pipeline2/bsub/logging.grid.properties \
+`/usr/bin/java -verbose -Djava.util.logging.config.file=~/descprod/Pipeline2/bsub/logging.grid.properties \
      -Dorg.srs.jobcontrol.ge.group="P_lsst_desc" \
      org.srs.jobcontrol.gridEngine.gridEngineJobControlService &`
 
