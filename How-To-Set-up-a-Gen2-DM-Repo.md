@@ -10,7 +10,7 @@ Under your top-level directory for your DM repo, you will need the following nec
 * _calibration_ Brighter Fatter kernels which is a type of calibration but stored a separate directory
 * _ref_cats_ ingested reference catalog 
 
-Ingested CALIB, reference catalogs, as well as the Brighter Fatter Kernels can be found under `/global/projecta/projectdirs/lsst/production/DC2_ImSim`.  
+Ingested CALIB, reference catalogs, as well as the Brighter Fatter Kernels can be found under `/global/projecta/projectdirs/lsst/production/DC2_ImSim`. A description of the precise [CALIB, ref_cats, and calibrations used for Run2.2i](https://confluence.slac.stanford.edu/display/LSSTDESC/DESC+DRP+DC2+Run2.2i+Processing) is on Confluence.
 
 If using the ingested CALIB tarball, note that after unpacking the CALIB tarball, you will need to run `cd CALIB; python symlink_flats.py` to create the necessary symlinks for the flats across all bands.
 
