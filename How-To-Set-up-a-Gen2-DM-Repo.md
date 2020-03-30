@@ -14,4 +14,7 @@ Ingested CALIB, reference catalogs, as well as the Brighter Fatter Kernels can b
 
 If using the ingested CALIB tarball, note that after unpacking the CALIB tarball, you will need to run `cd CALIB; python symlink_flats.py` to create the necessary symlinks for the flats across all bands.
 
-An example repo for Run2.2i is available at: `/global/cscratch1/sd/descdm/testdata_ci_desc`
+A tarball containing a DESC DM Gen2 Repo, without any ingested data, is available for download from HPSS and is accessible via [Globus](https://www.globus.org/) under: `/home/projects/desc/DM/desc_dm_gen2_emptyrepo.tar`
+[Instructions for accessing NERSC HPSS using Globus](https://confluence.slac.stanford.edu/display/LSSTDESC/NERSC+HPSS)
+
+An empty DESC DM Gen2 repo is available at NERSC: `/global/cscratch1/sd/descdm/desc_dm_gen2_emptyrepo`
