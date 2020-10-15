@@ -17,3 +17,9 @@ CSD3 uses Singularity as its container runtime, so I retrieved a suitable contai
 `singularity pull docker://lsstdesc/desc-drp-stack:v19-dc2-run2.2-v4`
 
 `singularity build --sandbox sandbox-v4/ desc-drp-stack_v19-dc2-run2.2-v4.sif`
+
+Because the ImageProcessingPipelines workflow is set up to use Shifter, it was necessary to create a Singularity wrapper and modify the workflow to use it instead of the Shifter version. I added a `wrap_singularity_container` function along with the existing `wrap_shifter_container` in `workflowutils.py`. The function is very similar to the original Shifter version, but the final line is of the form:
+
+`return "echo $(date) wrap-shifter: about to start singularity; singularity exec -B {workflow_src_dir}:/opt/parsl <directory_containing_container_image> /opt/parsl/container-inner.sh {cwd} {cmd}".format(workflow_src_dir = workflow_src_dir, cmd=cmdfile, cwd=os.getcwd())`
+
+It was also necessary to create a new configuration for the workflow, containing the correct parameters for submitting to the CSD3 batch system, the correct location for the data repository, etc.
