@@ -22,7 +22,7 @@ Because the ImageProcessingPipelines workflow is set up to use Shifter, it was n
 
 It was also necessary to create a new configuration for the workflow, containing the correct parameters for submitting to the CSD3 batch system, the correct location for the data repository and input data, etc. This step is quite system-specific but mostly involves modifying Slurm parameters and filesystem paths.
 
-For the workflow itself, we used this branch: `https://github.com/LSSTDESC/ImageProcessingPipelines/tree/benc-jamesp-multiband-filter-select`.
+For the workflow itself, we used this branch: [https://github.com/LSSTDESC/ImageProcessingPipelines/tree/benc-jamesp-multiband-filter-select](https://github.com/LSSTDESC/ImageProcessingPipelines/tree/benc-jamesp-multiband-filter-select).
 
 ## Repository and input data
 
