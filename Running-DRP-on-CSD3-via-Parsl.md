@@ -38,3 +38,15 @@ It was then possible to run the workflow:
 
 Initially, MPI errors were causing several tasks within the workflow to fail. This was due to a mismatch between the version of MPI within the container and the version installed on the system itself. However, MPI was not actually necessary for the workflow; the high level driver scripts within the LSST pipeline automatically use MPI to create a process pool, but within the workflow the intention is for all of the parallelism to happen at the Parsl level rather than lower down. To solve this problem, as well as allowing for finer grained tasks, the workflow was rewritten to remove the usage of the high level driver scripts and instead directly invoke their lower level components.
 
+### 
+
+### Minor issues
+
+Some or all of these may have been fixed in the workflow itself by now, but they are documented here for completeness.
+
+* the `filter_in_place` function within `ingest.py` had to be changed to a `@bash_app` instead of a `@python_app`.
+* redundant `--batch-type` and `--cores` arguments had to be removed from some commands.
+* the `tract2visit` pipeline stage was being passed an empty array of dependencies instead of being passed the futures from the sky correction stage, causing it to sometimes run before its input was ready.
+* `tract2visit_mapper` was placing its output in the wrong rerun directory. It should have been putting it in the `metadata` directory.
+* a patch was supplied by Ben Clifford to fix a dependency problem in the later (tract) stages of the pipeline.
+* some of the `forced_phot_coadd` tasks failed because no input existed for their band. In this case the workflow should be modified to prevent them from running when not required (though in practise because they are at the end of the pipeline this doesn't cause any problems other than spurious errors appearing in the logs).
