@@ -12,7 +12,7 @@ to install Parsl and its dependencies.
 
 ## Obtaining the LSST pipeline software
 
-CSD3 uses Singularity as its container runtime, so I retrieved a suitable container image from DockerHub and converted it to a suitable format for Singularity:
+CSD3 uses Singularity as its container runtime, so I retrieved a suitable container image from DockerHub and converted it to Singularity's sandbox format:
 
 `singularity pull docker://lsstdesc/desc-drp-stack:v19-dc2-run2.2-v4`
 
@@ -33,4 +33,8 @@ It was then possible to run the workflow:
 `python workflow.py csd3-configuration.py`
 
 ## Problems encountered
+
+### MPI errors
+
+Initially, MPI errors were causing several tasks within the workflow to fail. This was due to a mismatch between the version of MPI within the container and the version installed on the system itself. However, MPI was not actually necessary for the workflow; the high level driver scripts within the LSST pipeline automatically use MPI to create a process pool, but within the workflow the intention is for all of the parallelism to happen at the Parsl level rather than lower down. To solve this problem, as well as allowing for finer grained tasks, the workflow was rewritten to remove the usage of the high level driver scripts and instead directly invoke their lower level components.
 
