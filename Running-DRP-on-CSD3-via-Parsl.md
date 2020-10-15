@@ -1,5 +1,3 @@
-# Running DRP on CSD3 via Parsl
-
 This page describes my experiences of running the new DRP Parsl workflow on the CSD3 system at Cambridge in the UK. CSD3 is a fairly standard HPC system with backend nodes accessed through the Slurm batch system, and filesystems shared between frontend and backend, so this may be useful for running the workflow on other similar systems.
 
 ## Installing Parsl
@@ -40,7 +38,7 @@ Initially, MPI errors were causing several tasks within the workflow to fail. Th
 
 ### Excessive CPU utilisation on frontend
 
-On a few occasions the workflow was terminated by the CSD3's watchdog process because it used too much CPU time on the frontend nodes. This was due to the Parsl monitoring code. It was possible to run the workflow to completion by disabling the monitoring (removing the line that constructs the `MonitoringHub` object in the code), at the expense of not having access to the monitoring information. Future optimization of Parsl may alleviate this issue.
+On a few occasions the workflow was terminated by CSD3's watchdog process because it used too much CPU time on the frontend nodes. This was due to the Parsl monitoring code. It was possible to run the workflow to completion by disabling the monitoring (removing the line that constructs the `MonitoringHub` object in the code), at the expense of not having access to the monitoring information. Future optimization of Parsl may alleviate this issue.
 
 ### Minor issues
 
